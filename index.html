@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal AI Assistant</title>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#06b6d4">
+<link rel="manifest" href="manifest.json">
+
+<meta
+name="theme-color"
+content="#06b6d4">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Splash Screen -->
+
+    <section id="splash-screen">
+
+        <h1>PERSONAL AI</h1>
+
+        <p>⚡ Get Ready For Level Up ⚡</p>
+
+    </section>
+
+    <!-- Command Popup -->
+
+    <div id="command-popup" class="hidden">
+
+        <div class="popup-box">
+
+            <h2>Choose Command Word</h2>
+
+            <input
+                type="text"
+                id="commandWord"
+                placeholder="Master / Boss">
+
+            <button onclick="saveCommandWord()">
+                Save
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Login Screen -->
+
+    <section id="login-screen" class="hidden">
+
+        <div class="login-container">
+
+            <div class="left-panel">
+
+                <h1>PERSONAL AI</h1>
+
+                <p id="welcome-text">
+                    Welcome Master
+                </p>
+
+            </div>
+
+            <div class="right-panel">
+
+                <h2>Login</h2>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter Username">
+
+                <input
+                    type="text"
+                    id="userid"
+                    placeholder="Enter Login ID">
+
+                <button onclick="login()">
+                    Enter System
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Home Screen -->
+
+    <section id="home-screen" class="hidden">
+
+        <!-- Navbar -->
+
+        <header class="navbar">
+
+            <h1 id="home-title">
+                Welcome
+            </h1>
+
+            <div class="clock-box">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <span id="liveClock">
+                    00:00:00
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Dashboard -->
+
+        <div class="dashboard">
+
+            <div class="card">
+
+                <i class="fa-solid fa-star"></i>
+
+                <h3>Total Points</h3>
+
+                <h1 id="totalPoints">0</h1>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <h3>Pending Tasks</h3>
+
+                <h1 id="pendingTasks">0</h1>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-trophy"></i>
+
+                <h3>Completed Tasks</h3>
+
+                <h1 id="completedTasks">0</h1>
+
+            </div>
+
+        </div>
+
+        <!-- Progress -->
+
+        <div class="progress-card">
+
+            <h3>Weekly Progress</h3>
+
+            <div class="progress-bar">
+
+                <div id="progressFill"></div>
+
+            </div>
+
+        </div>
+
+        <!-- Tasks Section -->
+
+        <div class="task-section">
+
+            <!-- Form -->
+
+            <div class="task-form">
+
+                <h2>Create Mission</h2>
+
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Mission Name">
+
+                <input
+                    type="date"
+                    id="taskDate">
+
+                <input
+                    type="time"
+                    id="taskTime">
+
+                <select id="taskType">
+
+                    <option value="today">
+                        Today Mission
+                    </option>
+
+                    <option value="daily">
+                        Daily Mission
+                    </option>
+
+                </select>
+
+                <input
+                    type="number"
+                    id="taskPoints"
+                    placeholder="Mission Points">
+
+                <button onclick="addTask()">
+                    Add Mission
+                </button>
+
+            </div>
+
+            <!-- Task List -->
+
+            <div class="task-list">
+
+                <h2>Your Missions</h2>
+
+                <div id="taskContainer"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Reminder Popup -->
+
+    <div id="missionPopup" class="hidden">
+
+        <div class="popup-box">
+
+            <h2>⏰ Mission Reminder</h2>
+
+            <p id="popupMissionName">
+                Mission Name
+            </p>
+
+            <div class="popup-actions">
+
+                <button id="completeMission">
+                    Complete
+                </button>
+
+                <button id="holdMission">
+                    Hold
+                </button>
+
+                <button id="cancelMission">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Level Up Popup -->
+
+    <div id="levelUpPopup" class="hidden">
+
+        <div class="popup-box">
+
+            <h1>🏆 CONGRATULATIONS MASTER</h1>
+
+            <p>
+                You Achieved Your Weekly Goal
+            </p>
+
+            <button onclick="closeLevelUp()">
+                Continue
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Alarm -->
+
+    <audio id="alarmSound" preload="auto">
+        <source src="alarm.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+    <audio id="alarmSound">
+
+  <source
+  src="alarm.mp3"
+  type="audio/mpeg">
+
+</audio>
+
+</body>
+
+</html>
